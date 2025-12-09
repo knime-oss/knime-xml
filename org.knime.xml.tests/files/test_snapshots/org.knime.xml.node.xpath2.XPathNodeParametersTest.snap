@@ -41,7 +41,7 @@
               }
             },
             "title" : "Namespaces",
-            "description" : "    The prefixes and the namespaces used in the XPath query. For the\n    example when querying XHTML documents with the XPath Query:<br/>\n    <i>//pre:h1</i><br/>\n    the following namespace must be defined:\n    <br/>\n    Prefix: <i>pre</i>\n    <br/>\n    Namespace: <i>http://www.w3.org/1999/xhtml</i>\n    <br/>\n    <b>Note:</b> The namespaces are collected automatically.\n",
+            "description" : "    The prefixes and the namespaces used in the XPath query. For\n    example when querying XHTML documents with the XPath Query:<br/>\n    <i>//pre:h1</i><br/>\n    the following namespace must be defined:\n    <br/>\n    Prefix: <i>pre</i>\n    <br/>\n    Namespace: <i>http://www.w3.org/1999/xhtml</i>\n    <br/>\n    <b>Note:</b> The namespaces are collected automatically.\n",
             "default" : [ ]
           },
           "outputSettings" : {

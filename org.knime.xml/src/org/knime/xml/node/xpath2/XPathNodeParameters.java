@@ -719,7 +719,7 @@ class XPathNodeParameters implements NodeParameters {
 
     @Layout(NamespaceSection.class)
     @Widget(title = "Namespaces", description = """
-                The prefixes and the namespaces used in the XPath query. For the
+                The prefixes and the namespaces used in the XPath query. For
                 example when querying XHTML documents with the XPath Query:<br/>
                 <i>//pre:h1</i><br/>
                 the following namespace must be defined:

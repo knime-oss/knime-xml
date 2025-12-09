@@ -77,37 +77,37 @@ enum XMLMultiTableReadConfigSerializer
 
     private static final String KEY = "xml_reader";
 
-    private static final String CFG_DEFAULT_COLUMN_NAME = "XML";
+    static final String DEFAULT_OUTPUT_COLUMN_NAME = "XML";
 
-    private static final String CFG_COLUMN_NAME = "column_name";
+    static final String CFG_COLUMN_NAME = "column_name";
 
-    private static final String CFG_USE_XPATH_FILTER = "use_Xpath";
+    static final String CFG_USE_XPATH_FILTER = "use_Xpath";
 
-    private static final String CFG_XPATH = "xpath";
+    static final String CFG_XPATH = "xpath";
 
-    private static final String CFG_LIMIT_ROWS_TAB = "limit_rows";
+    static final String CFG_LIMIT_ROWS_TAB = "limit_rows";
 
-    private static final String CFG_LIMIT_DATA_ROWS = "is_limit_rows";
+    static final String CFG_LIMIT_DATA_ROWS = "is_limit_rows";
 
-    private static final String CFG_MAX_ROWS = "limit_rows";
+    static final String CFG_MAX_ROWS = "limit_rows";
 
-    private static final String CFG_SKIP_DATA_ROWS = "is_skip_rows";
+    static final String CFG_SKIP_DATA_ROWS = "is_skip_rows";
 
-    private static final String CFG_NUMBER_OF_ROWS_TO_SKIP = "skip_rows";
+    static final String CFG_NUMBER_OF_ROWS_TO_SKIP = "skip_rows";
 
-    private static final String CFG_APPEND_PATH_COLUMN = "append_path_column" + SettingsModel.CFGKEY_INTERNAL;
+    static final String CFG_APPEND_PATH_COLUMN = "append_path_column" + SettingsModel.CFGKEY_INTERNAL;
 
-    private static final String CFG_PATH_COLUMN_NAME = "path_column_name" + SettingsModel.CFGKEY_INTERNAL;
+    static final String CFG_PATH_COLUMN_NAME = "path_column_name" + SettingsModel.CFGKEY_INTERNAL;
 
-    private static final String CFG_NS_PREFIXES = "ns_prefixes";
+    static final String CFG_NS_PREFIXES = "ns_prefixes";
 
-    private static final String CFG_NAMESPACES = "namespaces";
+    static final String CFG_NAMESPACES = "namespaces";
 
-    private static final String CFG_USE_ROOTS_NS = "use_roots_namespace";
+    static final String CFG_USE_ROOTS_NS = "use_roots_namespace";
 
-    private static final String CFG_ROOTS_NS_PREFIX = "roots_name_space_prefix";
+    static final String CFG_ROOTS_NS_PREFIX = "roots_name_space_prefix";
 
-    private static final String CFG_FAIL_IF_NOT_FOUND = "fail_if_not_found";
+    static final String CFG_FAIL_IF_NOT_FOUND = "fail_if_not_found";
 
     @Override
     public void loadInDialog(final XMLMultiTableReadConfig config, final NodeSettingsRO settings,
@@ -119,7 +119,7 @@ enum XMLMultiTableReadConfigSerializer
 
     private static void loadSettingsTabInDialog(final XMLMultiTableReadConfig config, final NodeSettingsRO settings) {
         final XMLReaderConfig xmlReaderCfg = config.getReaderSpecificConfig();
-        xmlReaderCfg.setColumnName(settings.getString(CFG_COLUMN_NAME, CFG_DEFAULT_COLUMN_NAME));
+        xmlReaderCfg.setColumnName(settings.getString(CFG_COLUMN_NAME, DEFAULT_OUTPUT_COLUMN_NAME));
         xmlReaderCfg.setXPath(settings.getString(CFG_XPATH, ""));
         xmlReaderCfg.setUseXPath(settings.getBoolean(CFG_USE_XPATH_FILTER, false));
         xmlReaderCfg.setNamespacePrefixes(settings.getStringArray(CFG_NS_PREFIXES, new String[0]));
