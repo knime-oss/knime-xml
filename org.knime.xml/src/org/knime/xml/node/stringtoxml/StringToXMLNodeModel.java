@@ -51,7 +51,10 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 
+import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.knime.core.data.DataCell;
 import org.knime.core.data.DataColumnSpec;
 import org.knime.core.data.DataColumnSpecCreator;
@@ -74,6 +77,8 @@ import org.knime.core.node.NodeModel;
 import org.knime.core.node.NodeSettingsRO;
 import org.knime.core.node.NodeSettingsWO;
 import org.knime.core.node.defaultnodesettings.SettingsModelFilterString;
+import org.knime.core.node.message.Message;
+import org.knime.core.node.message.MessageBuilder;
 
 /**
  * NodeModel of the String To XML Node.
@@ -124,7 +129,6 @@ public class StringToXMLNodeModel extends NodeModel {
     @Override
     protected BufferedDataTable[] execute(final BufferedDataTable[] inData,
             final ExecutionContext exec) throws Exception {
-        StringBuilder warnings = new StringBuilder();
         // find indices to work on.
         DataTableSpec inspec = inData[0].getDataTableSpec();
         List<String> inclcols = m_inclCols.getIncludeList();
@@ -140,17 +144,11 @@ public class StringToXMLNodeModel extends NodeModel {
         ColumnRearranger colre = new ColumnRearranger(inspec);
         colre.replace(converterFac, indices);
 
-        BufferedDataTable resultTable =
-                exec.createColumnRearrangeTable(inData[0], colre, exec);
-        String errorMessage = converterFac.getErrorMessage();
-
-        if (errorMessage.length() > 0) {
-            warnings.append("Problems occurred, see Console messages.\n");
-        }
-        if (warnings.length() > 0) {
-            LOGGER.warn(errorMessage);
-            setWarningMessage(warnings.toString());
-        }
+        BufferedDataTable resultTable = exec.createColumnRearrangeTable(inData[0], colre, exec);
+        converterFac.getWarningMessage().ifPresent(message -> {
+            LOGGER.warn(message.toLogPrintable());
+            StringToXMLNodeModel.this.setWarning(message);
+        });
         return new BufferedDataTable[]{resultTable};
     }
 
@@ -174,9 +172,9 @@ public class StringToXMLNodeModel extends NodeModel {
         }
 
         List<String> inclcols = m_inclCols.getIncludeList();
-        StringBuilder warnings = new StringBuilder();
-        if (inclcols.size() == 0) {
-            warnings.append("No columns selected");
+        final var messageBuilder = createMessageBuilder();
+        if (inclcols.isEmpty()) {
+            messageBuilder.withSummary("No columns selected");
         }
         List<Integer> indicesvec = new ArrayList<Integer>();
         if (m_inclCols.isKeepAllSelected()) {
@@ -194,19 +192,16 @@ public class StringToXMLNodeModel extends NodeModel {
                     if (type.isCompatible(StringValue.class)) {
                         indicesvec.add(colIndex);
                     } else {
-                        warnings.append("Ignoring column \""
-                                        + spec.getColumnSpec(colIndex).getName()
-                                        + "\". Wrong type.\n");
+                        messageBuilder.addRowIssue(0, colIndex, i,
+                            "Ignoring column \"" + spec.getColumnSpec(colIndex).getName() + "\". Wrong type.\n");
                     }
                 } else {
-                    throw new InvalidSettingsException("Column \""
-                            + inclcols.get(i) + "\" not found.");
+                    throw messageBuilder.withSummary("Column \"" + inclcols.get(i) + "\" not found.").build()
+                        .orElseThrow().toInvalidSettingsException();
                 }
             }
         }
-        if (warnings.length() > 0) {
-            setWarningMessage(warnings.toString());
-        }
+        messageBuilder.build().ifPresent(this::setWarning);
         int[] indices = new int[indicesvec.size()];
         for (int i = 0; i < indices.length; i++) {
             indices[i] = indicesvec.get(i);
@@ -286,9 +281,9 @@ public class StringToXMLNodeModel extends NodeModel {
         private final DataTableSpec m_spec;
 
         /*
-         * Error messages.
+         * MessageBuilder for warnings.
          */
-        private final StringBuilder m_error;
+        private final MessageBuilder m_messageBuilder = createMessageBuilder();
 
         /**
          *
@@ -298,7 +293,6 @@ public class StringToXMLNodeModel extends NodeModel {
         ConverterFactory(final int[] colindices, final DataTableSpec spec) {
             m_colindices = colindices;
             m_spec = spec;
-            m_error = new StringBuilder();
         }
 
         /**
@@ -315,16 +309,14 @@ public class StringToXMLNodeModel extends NodeModel {
                     try {
                         newcells[i] = XMLCellFactory.create(dc.toString());
                     } catch (Exception e) {
-                        Throwable cause = e;
-                        while ((cause.getCause() != cause) && (cause.getCause() != null)) {
-                            cause = cause.getCause();
+                        final var cause = ExceptionUtils.getRootCause(e);
+                        m_messageBuilder.withSummary("Input could not be parsed as XML.");
+                        final var reason = Objects.requireNonNullElse(cause.getMessage(), "XML-parsing error occured");
+                        m_messageBuilder.addRowIssue(0, m_colindices[i], i, cause.getMessage()
+                            + (reason.endsWith(".") ? " " : ". ") + "A missing cell will be added to the output.");
+                        if (m_messageBuilder.getResolutionCount() == 0) {
+                            m_messageBuilder.addResolutions("Replace that cell with an XML-parsable input.");
                         }
-
-                        m_error.append("Cell in row:\""
-                            + row.getKey().getString()
-                            + "\" and column \""
-                            + m_spec.getColumnSpec(m_colindices[i]).getName()
-                            + "\" could not be parsed: " + cause.getMessage() + " Add missing value.\n");
                         newcells[i] = DataType.getMissingCell();
                     }
                 }
@@ -361,13 +353,12 @@ public class StringToXMLNodeModel extends NodeModel {
         }
 
         /**
-         * Error messages that occur during execution , i.e.
-         * NumberFormatException.
+         * Warning messages that occur during execution , i.e. {@link NumberFormatException}.
          *
-         * @return error message
+         * @return warning message (if present)
          */
-        public String getErrorMessage() {
-            return m_error.toString();
+        public Optional<Message> getWarningMessage() {
+            return m_messageBuilder.build();
         }
 
     } // end ConverterFactory
