@@ -107,44 +107,36 @@ public class StringToXMLNodeModel extends NodeModel {
         super(1, 1);
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     protected DataTableSpec[] configure(final DataTableSpec[] inSpecs)
             throws InvalidSettingsException {
         // find indices to work on
         int[] indices = findColumnIndices(inSpecs[0]);
-        ConverterFactory converterFac =
-                new ConverterFactory(indices, inSpecs[0]);
-        ColumnRearranger colre = new ColumnRearranger(inSpecs[0]);
-        colre.replace(converterFac, indices);
-        DataTableSpec newspec = colre.createSpec();
+        final var converterFac = new ConverterFactory(indices, inSpecs[0]);
+        final var colRe = new ColumnRearranger(inSpecs[0]);
+        colRe.replace(converterFac, indices);
+        DataTableSpec newspec = colRe.createSpec();
         return new DataTableSpec[]{newspec};
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     protected BufferedDataTable[] execute(final BufferedDataTable[] inData,
             final ExecutionContext exec) throws Exception {
         // find indices to work on.
-        DataTableSpec inspec = inData[0].getDataTableSpec();
         List<String> inclcols = m_inclCols.getIncludeList();
 
-        if (inclcols.size() == 0) {
+        if (inclcols.isEmpty()) {
             // nothing to convert, let's return the input table.
-            setWarningMessage("No columns selected,"
-                    + " returning input DataTable.");
+            setWarningMessage("No columns selected, returning input DataTable.");
             return new BufferedDataTable[]{inData[0]};
         }
-        int[] indices = findColumnIndices(inData[0].getSpec());
-        ConverterFactory converterFac = new ConverterFactory(indices, inspec);
-        ColumnRearranger colre = new ColumnRearranger(inspec);
-        colre.replace(converterFac, indices);
+        final var indices = findColumnIndices(inData[0].getSpec());
+        final var spec = inData[0].getDataTableSpec();
+        final var converterFac = new ConverterFactory(indices, spec);
+        final var colRe = new ColumnRearranger(spec);
+        colRe.replace(converterFac, indices);
 
-        BufferedDataTable resultTable = exec.createColumnRearrangeTable(inData[0], colre, exec);
+        BufferedDataTable resultTable = exec.createColumnRearrangeTable(inData[0], colRe, exec);
         converterFac.getWarningMessage().ifPresent(message -> {
             LOGGER.warn(message.toLogPrintable());
             StringToXMLNodeModel.this.setWarning(message);
@@ -152,15 +144,14 @@ public class StringToXMLNodeModel extends NodeModel {
         return new BufferedDataTable[]{resultTable};
     }
 
-    private int[] findColumnIndices(final DataTableSpec spec)
-            throws InvalidSettingsException {
+    private int[] findColumnIndices(final DataTableSpec spec) throws InvalidSettingsException {
         if (m_inclCols.getIncludeList().isEmpty()
                 && m_inclCols.getExcludeList().isEmpty()
                 && spec.getNumColumns() > 0) {
             // do auto-configuration
-            List<String> toIncl = new ArrayList<String>();
-            List<String> toExcl = new ArrayList<String>();
-            for (int i = 0; i < spec.getNumColumns(); i++) {
+            List<String> toIncl = new ArrayList<>();
+            List<String> toExcl = new ArrayList<>();
+            for (var i = 0; i < spec.getNumColumns(); i++) {
                 DataColumnSpec col = spec.getColumnSpec(i);
                 if (col.getType().isCompatible(StringValue.class)) {
                     toIncl.add(col.getName());
@@ -176,16 +167,16 @@ public class StringToXMLNodeModel extends NodeModel {
         if (inclcols.isEmpty()) {
             messageBuilder.withSummary("No columns selected");
         }
-        List<Integer> indicesvec = new ArrayList<Integer>();
+        List<Integer> indicesvec = new ArrayList<>();
         if (m_inclCols.isKeepAllSelected()) {
-            for (int i = 0; i < spec.getNumColumns(); i++) {
+            for (var i = 0; i < spec.getNumColumns(); i++) {
                 DataColumnSpec col = spec.getColumnSpec(i);
                 if (col.getType().isCompatible(StringValue.class)) {
                     indicesvec.add(i);
                 }
             }
         } else {
-            for (int i = 0; i < inclcols.size(); i++) {
+            for (var i = 0; i < inclcols.size(); i++) {
                 int colIndex = spec.findColumnIndex(inclcols.get(i));
                 if (colIndex >= 0) {
                     DataType type = spec.getColumnSpec(colIndex).getType();
@@ -202,50 +193,35 @@ public class StringToXMLNodeModel extends NodeModel {
             }
         }
         messageBuilder.build().ifPresent(this::setWarning);
-        int[] indices = new int[indicesvec.size()];
-        for (int i = 0; i < indices.length; i++) {
+        final var indices = new int[indicesvec.size()];
+        for (var i = 0; i < indices.length; i++) {
             indices[i] = indicesvec.get(i);
         }
         return indices;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     protected void reset() {
         // nod does not have internals to reset
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     protected void loadValidatedSettingsFrom(final NodeSettingsRO settings)
             throws InvalidSettingsException {
         m_inclCols.loadSettingsFrom(settings);
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     protected void saveSettingsTo(final NodeSettingsWO settings) {
         m_inclCols.saveSettingsTo(settings);
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     protected void validateSettings(final NodeSettingsRO settings)
             throws InvalidSettingsException {
         m_inclCols.validateSettings(settings);
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     protected void loadInternals(final File nodeInternDir,
             final ExecutionMonitor exec) throws IOException,
@@ -253,9 +229,6 @@ public class StringToXMLNodeModel extends NodeModel {
         // node does not have internal settings
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     protected void saveInternals(final File nodeInternDir,
             final ExecutionMonitor exec) throws IOException,
@@ -295,20 +268,17 @@ public class StringToXMLNodeModel extends NodeModel {
             m_spec = spec;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @Override
         public DataCell[] getCells(final DataRow row) {
-            DataCell[] newcells = new DataCell[m_colindices.length];
-            for (int i = 0; i < newcells.length; i++) {
+            final var newcells = new DataCell[m_colindices.length];
+            for (var i = 0; i < newcells.length; i++) {
                 DataCell dc = row.getCell(m_colindices[i]);
                 if (dc.isMissing()) {
                     newcells[i] = DataType.getMissingCell();
                 } else {
                     try {
                         newcells[i] = XMLCellFactory.create(dc.toString());
-                    } catch (Exception e) {
+                    } catch (Exception e) { // NOSONAR
                         final var cause = ExceptionUtils.getRootCause(e);
                         m_messageBuilder.withSummary("Input could not be parsed as XML.");
                         final var reason = Objects.requireNonNullElse(cause.getMessage(), "XML-parsing error occured");
@@ -324,28 +294,19 @@ public class StringToXMLNodeModel extends NodeModel {
             return newcells;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @Override
         public DataColumnSpec[] getColumnSpecs() {
-            DataColumnSpec[] newcolspecs =
-                    new DataColumnSpec[m_colindices.length];
-            for (int i = 0; i < newcolspecs.length; i++) {
+            final var newcolspecs = new DataColumnSpec[m_colindices.length];
+            for (var i = 0; i < newcolspecs.length; i++) {
                 DataColumnSpec colspec = m_spec.getColumnSpec(m_colindices[i]);
                 DataColumnSpecCreator colspeccreator = null;
                 // change DataType to XMLCell
-                colspeccreator =
-                        new DataColumnSpecCreator(colspec.getName(),
-                                XMLCell.TYPE);
+                colspeccreator = new DataColumnSpecCreator(colspec.getName(), XMLCell.TYPE);
                 newcolspecs[i] = colspeccreator.createSpec();
             }
             return newcolspecs;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @Override
         public void setProgress(final int curRowNr, final int rowCount,
                 final RowKey lastKey, final ExecutionMonitor exec) {
