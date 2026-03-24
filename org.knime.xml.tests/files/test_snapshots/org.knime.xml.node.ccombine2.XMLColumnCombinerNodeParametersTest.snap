@@ -462,12 +462,6 @@
   } ],
   "globalUpdates" : [ {
     "trigger" : {
-      "id" : "after-open-dialog"
-    },
-    "triggerInitially" : true,
-    "dependencies" : [ "#/properties/model/properties/elementNameColumn" ]
-  }, {
-    "trigger" : {
       "scope" : "#/properties/model/properties/dataBoundAttributes"
     },
     "dependencies" : [ "#/properties/model/properties/dataBoundAttributes" ]

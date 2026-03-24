@@ -158,12 +158,5 @@
         }
       } ]
     } ]
-  } ],
-  "globalUpdates" : [ {
-    "trigger" : {
-      "id" : "after-open-dialog"
-    },
-    "triggerInitially" : true,
-    "dependencies" : [ "#/properties/model/properties/inputColumn", "#/properties/model/properties/newColumn", "#/properties/model/properties/rootElement" ]
   } ]
 }
