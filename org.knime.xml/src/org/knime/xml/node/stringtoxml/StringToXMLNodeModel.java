@@ -165,7 +165,7 @@ public class StringToXMLNodeModel extends NodeModel {
         List<String> inclcols = m_inclCols.getIncludeList();
         final var messageBuilder = createMessageBuilder();
         if (inclcols.isEmpty()) {
-            messageBuilder.withSummary("No columns selected");
+            messageBuilder.withSummary("No columns selected.");
         }
         List<Integer> indicesvec = new ArrayList<>();
         if (m_inclCols.isKeepAllSelected()) {
@@ -183,6 +183,7 @@ public class StringToXMLNodeModel extends NodeModel {
                     if (type.isCompatible(StringValue.class)) {
                         indicesvec.add(colIndex);
                     } else {
+                        messageBuilder.withSummary("Selected column has the wrong type.");
                         messageBuilder.addRowIssue(0, colIndex, i,
                             "Ignoring column \"" + spec.getColumnSpec(colIndex).getName() + "\". Wrong type.\n");
                     }
