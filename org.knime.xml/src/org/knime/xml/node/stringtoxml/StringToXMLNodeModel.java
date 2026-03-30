@@ -130,8 +130,8 @@ public class StringToXMLNodeModel extends NodeModel {
             setWarningMessage("No columns selected, returning input DataTable.");
             return new BufferedDataTable[]{inData[0]};
         }
-        final var indices = findColumnIndices(inData[0].getSpec());
         final var spec = inData[0].getDataTableSpec();
+        final var indices = findColumnIndices(spec);
         final var converterFac = new ConverterFactory(indices, spec);
         final var colRe = new ColumnRearranger(spec);
         colRe.replace(converterFac, indices);
@@ -144,7 +144,7 @@ public class StringToXMLNodeModel extends NodeModel {
         return new BufferedDataTable[]{resultTable};
     }
 
-    private int[] findColumnIndices(final DataTableSpec spec) throws InvalidSettingsException {
+    private int[] findColumnIndices(final DataTableSpec spec) {
         if (m_inclCols.getIncludeList().isEmpty()
                 && m_inclCols.getExcludeList().isEmpty()
                 && spec.getNumColumns() > 0) {
@@ -164,9 +164,6 @@ public class StringToXMLNodeModel extends NodeModel {
 
         List<String> inclcols = m_inclCols.getIncludeList();
         final var messageBuilder = createMessageBuilder();
-        if (inclcols.isEmpty()) {
-            messageBuilder.withSummary("No columns selected.");
-        }
         List<Integer> indicesvec = new ArrayList<>();
         if (m_inclCols.isKeepAllSelected()) {
             for (var i = 0; i < spec.getNumColumns(); i++) {
@@ -184,12 +181,9 @@ public class StringToXMLNodeModel extends NodeModel {
                         indicesvec.add(colIndex);
                     } else {
                         messageBuilder.withSummary("Selected column has the wrong type.");
-                        messageBuilder.addRowIssue(0, colIndex, i,
+                        messageBuilder.addTextIssue(
                             "Ignoring column \"" + spec.getColumnSpec(colIndex).getName() + "\". Wrong type.\n");
                     }
-                } else {
-                    throw messageBuilder.withSummary("Column \"" + inclcols.get(i) + "\" not found.").build()
-                        .orElseThrow().toInvalidSettingsException();
                 }
             }
         }
@@ -203,7 +197,7 @@ public class StringToXMLNodeModel extends NodeModel {
 
     @Override
     protected void reset() {
-        // nod does not have internals to reset
+        // node does not have internals to reset
     }
 
     @Override
@@ -285,9 +279,7 @@ public class StringToXMLNodeModel extends NodeModel {
                         final var reason = Objects.requireNonNullElse(cause.getMessage(), "XML-parsing error occured");
                         m_messageBuilder.addRowIssue(0, m_colindices[i], i, cause.getMessage()
                             + (reason.endsWith(".") ? " " : ". ") + "A missing cell will be added to the output.");
-                        if (m_messageBuilder.getResolutionCount() == 0) {
-                            m_messageBuilder.addResolutions("Replace that cell with an XML-parsable input.");
-                        }
+                        m_messageBuilder.addResolutions("Replace that cell with an XML-parsable input.");
                         newcells[i] = DataType.getMissingCell();
                     }
                 }
