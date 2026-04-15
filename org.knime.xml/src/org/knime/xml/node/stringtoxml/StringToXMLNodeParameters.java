@@ -49,13 +49,13 @@ package org.knime.xml.node.stringtoxml;
 import java.util.List;
 
 import org.knime.core.data.StringValue;
-import org.knime.core.webui.node.dialog.defaultdialog.widget.Modification;
+import org.knime.node.parameters.modification.Modification;
 import org.knime.node.parameters.NodeParameters;
 import org.knime.node.parameters.migration.LoadDefaultsForAbsentFields;
 import org.knime.node.parameters.persistence.Persist;
-import org.knime.node.parameters.persistence.legacy.LegacyStringFilter;
-import org.knime.node.parameters.persistence.legacy.LegacyStringFilter.ColumnBasedExclListProvider;
-import org.knime.node.parameters.persistence.legacy.LegacyStringFilter.ColumnBasedInclListProvider;
+import org.knime.node.parameters.legacy.widget.choices.filter.LegacyStringFilter;
+import org.knime.node.parameters.legacy.widget.choices.filter.LegacyStringFilter.ColumnBasedExclListProvider;
+import org.knime.node.parameters.legacy.widget.choices.filter.LegacyStringFilter.ColumnBasedInclListProvider;
 import org.knime.node.parameters.widget.choices.ChoicesStateProvider;
 import org.knime.node.parameters.widget.choices.TypedStringChoice;
 import org.knime.node.parameters.widget.choices.util.CompatibleColumnsProvider;

@@ -46,7 +46,7 @@
 
 package org.knime.xml.node.columntoxml;
 
-import static org.knime.core.webui.node.dialog.defaultdialog.setting.singleselection.NoneChoice.NONE;
+import static org.knime.node.parameters.widget.choices.NoneChoice.NONE;
 
 import java.util.Arrays;
 import java.util.function.Supplier;
@@ -57,9 +57,9 @@ import org.knime.core.data.DataColumnSpec;
 import org.knime.core.node.InvalidSettingsException;
 import org.knime.core.node.NodeSettingsRO;
 import org.knime.core.node.NodeSettingsWO;
-import org.knime.core.webui.node.dialog.defaultdialog.setting.singleselection.NoneChoice;
-import org.knime.core.webui.node.dialog.defaultdialog.setting.singleselection.StringOrEnum;
-import org.knime.core.webui.node.dialog.defaultdialog.util.updates.StateComputationFailureException;
+import org.knime.node.parameters.widget.choices.NoneChoice;
+import org.knime.node.parameters.widget.choices.StringOrEnum;
+import org.knime.node.parameters.updates.StateComputationAbortException;
 import org.knime.node.parameters.NodeParameters;
 import org.knime.node.parameters.NodeParametersInput;
 import org.knime.node.parameters.Widget;
@@ -72,7 +72,7 @@ import org.knime.node.parameters.migration.LoadDefaultsForAbsentFields;
 import org.knime.node.parameters.persistence.NodeParametersPersistor;
 import org.knime.node.parameters.persistence.Persist;
 import org.knime.node.parameters.persistence.Persistor;
-import org.knime.node.parameters.persistence.legacy.EnumBooleanPersistor;
+import org.knime.node.parameters.legacy.widget.EnumBooleanPersistor;
 import org.knime.node.parameters.updates.Effect;
 import org.knime.node.parameters.updates.Effect.EffectType;
 import org.knime.node.parameters.updates.EffectPredicate;
@@ -206,7 +206,7 @@ class ColumnToXMLNodeParameters implements NodeParameters {
         }
 
         @Override
-        public String computeState(final NodeParametersInput parametersInput) throws StateComputationFailureException {
+        public String computeState(final NodeParametersInput parametersInput) throws StateComputationAbortException {
             if ((m_elementNameColumnSupplier.get() != null && !m_elementNameColumnSupplier.get().isEmpty())) {
                 return m_elementNameColumnSupplier.get();
             }
@@ -229,7 +229,7 @@ class ColumnToXMLNodeParameters implements NodeParameters {
 
         @Override
         public NameColumnPairSettings computeState(final NodeParametersInput context)
-            throws StateComputationFailureException {
+            throws StateComputationAbortException {
             final var spec = context.getInTableSpec(0);
             if (spec.isEmpty()) {
                 return new NameColumnPairSettings();

@@ -55,7 +55,7 @@ import org.knime.core.data.xml.XMLValue;
 import org.knime.core.node.InvalidSettingsException;
 import org.knime.core.node.NodeSettingsRO;
 import org.knime.core.node.NodeSettingsWO;
-import org.knime.core.webui.node.dialog.defaultdialog.util.updates.StateComputationFailureException;
+import org.knime.node.parameters.updates.StateComputationAbortException;
 import org.knime.node.parameters.NodeParameters;
 import org.knime.node.parameters.NodeParametersInput;
 import org.knime.node.parameters.Widget;
@@ -147,7 +147,7 @@ class XMLRowCombinerNodeParameters implements NodeParameters {
         }
 
         @Override
-        public String computeState(final NodeParametersInput parametersInput) throws StateComputationFailureException {
+        public String computeState(final NodeParametersInput parametersInput) throws StateComputationAbortException {
             if ((m_inputColumnSupplier.get() != null && !m_inputColumnSupplier.get().isEmpty())) {
                 return m_inputColumnSupplier.get();
             }
@@ -171,7 +171,7 @@ class XMLRowCombinerNodeParameters implements NodeParameters {
         }
 
         @Override
-        public String computeState(final NodeParametersInput parametersInput) throws StateComputationFailureException {
+        public String computeState(final NodeParametersInput parametersInput) throws StateComputationAbortException {
             final var isNewColumnSet = (m_newColumnSupplier.get() != null && !m_newColumnSupplier.get().isEmpty());
             final var isInputColumnSet =(m_inputColumnSupplier.get() != null && !m_inputColumnSupplier.get().isEmpty());
             if (isNewColumnSet || isInputColumnSet) {
@@ -197,7 +197,7 @@ class XMLRowCombinerNodeParameters implements NodeParameters {
         }
 
         @Override
-        public String computeState(final NodeParametersInput parametersInput) throws StateComputationFailureException {
+        public String computeState(final NodeParametersInput parametersInput) throws StateComputationAbortException {
             if ((m_rootElementSupplier.get() != null && !m_rootElementSupplier.get().isEmpty())) {
                 return m_rootElementSupplier.get();
             }

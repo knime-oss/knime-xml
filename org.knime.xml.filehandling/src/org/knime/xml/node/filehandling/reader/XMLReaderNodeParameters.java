@@ -56,15 +56,15 @@ import org.knime.base.node.io.filehandling.webui.reader2.SkipFirstDataRowsParame
 import org.knime.core.node.InvalidSettingsException;
 import org.knime.core.node.NodeSettingsRO;
 import org.knime.core.node.NodeSettingsWO;
-import org.knime.core.webui.node.dialog.defaultdialog.internal.file.FileReaderWidget;
-import org.knime.core.webui.node.dialog.defaultdialog.internal.file.MultiFileSelectionMode;
-import org.knime.core.webui.node.dialog.defaultdialog.internal.file.MultiFileSelectionWidget;
-import org.knime.core.webui.node.dialog.defaultdialog.internal.persistence.ArrayPersistor;
-import org.knime.core.webui.node.dialog.defaultdialog.internal.persistence.ElementFieldPersistor;
-import org.knime.core.webui.node.dialog.defaultdialog.internal.persistence.PersistArray;
-import org.knime.core.webui.node.dialog.defaultdialog.internal.persistence.PersistArrayElement;
-import org.knime.core.webui.node.dialog.defaultdialog.internal.widget.PersistWithin;
-import org.knime.core.webui.node.dialog.defaultdialog.util.updates.StateComputationFailureException;
+import org.knime.node.parameters.widget.file.FileReaderWidget;
+import org.knime.node.parameters.widget.file.MultiFileSelectionMode;
+import org.knime.node.parameters.widget.file.MultiFileSelectionWidget;
+import org.knime.node.parameters.experimental.persistence.array.ArrayPersistor;
+import org.knime.node.parameters.experimental.persistence.array.ElementFieldPersistor;
+import org.knime.node.parameters.experimental.persistence.array.PersistArray;
+import org.knime.node.parameters.experimental.persistence.array.PersistArrayElement;
+import org.knime.node.parameters.legacy.persistence.PersistWithin;
+import org.knime.node.parameters.updates.StateComputationAbortException;
 import org.knime.filehandling.core.util.SettingsUtils;
 import org.knime.node.parameters.NodeParameters;
 import org.knime.node.parameters.NodeParametersInput;
@@ -79,7 +79,7 @@ import org.knime.node.parameters.migration.LoadDefaultsForAbsentFields;
 import org.knime.node.parameters.persistence.NodeParametersPersistor;
 import org.knime.node.parameters.persistence.Persist;
 import org.knime.node.parameters.persistence.Persistor;
-import org.knime.node.parameters.persistence.legacy.LegacyMultiFileSelection;
+import org.knime.node.parameters.legacy.widget.file.LegacyMultiFileSelection;
 import org.knime.node.parameters.updates.Effect;
 import org.knime.node.parameters.updates.Effect.EffectType;
 import org.knime.node.parameters.updates.ParameterReference;
@@ -257,7 +257,7 @@ class XMLReaderNodeParameters implements NodeParameters {
 
             @Override
             public PatternValidation computeState(final NodeParametersInput parametersInput)
-                throws StateComputationFailureException {
+                throws StateComputationAbortException {
                 final var useRootNS = m_useRootNS.get().booleanValue();
                 if (!useRootNS) {
                     return null;

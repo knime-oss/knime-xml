@@ -62,14 +62,14 @@ import org.knime.core.data.xml.XMLValue;
 import org.knime.core.node.InvalidSettingsException;
 import org.knime.core.node.NodeSettingsRO;
 import org.knime.core.node.NodeSettingsWO;
-import org.knime.core.webui.node.dialog.defaultdialog.internal.persistence.ArrayPersistor;
-import org.knime.core.webui.node.dialog.defaultdialog.internal.persistence.ElementFieldPersistor;
-import org.knime.core.webui.node.dialog.defaultdialog.internal.persistence.PersistArray;
-import org.knime.core.webui.node.dialog.defaultdialog.internal.persistence.PersistArrayElement;
-import org.knime.core.webui.node.dialog.defaultdialog.util.updates.StateComputationFailureException;
-import org.knime.core.webui.node.dialog.defaultdialog.widget.validation.custom.CustomValidation;
-import org.knime.core.webui.node.dialog.defaultdialog.widget.validation.custom.CustomValidationProvider;
-import org.knime.core.webui.node.dialog.defaultdialog.widget.validation.custom.ValidationCallback;
+import org.knime.node.parameters.experimental.persistence.array.ArrayPersistor;
+import org.knime.node.parameters.experimental.persistence.array.ElementFieldPersistor;
+import org.knime.node.parameters.experimental.persistence.array.PersistArray;
+import org.knime.node.parameters.experimental.persistence.array.PersistArrayElement;
+import org.knime.node.parameters.updates.StateComputationAbortException;
+import org.knime.node.parameters.experimental.validation.CustomValidation;
+import org.knime.node.parameters.experimental.validation.CustomValidationProvider;
+import org.knime.node.parameters.experimental.validation.ValidationCallback;
 import org.knime.node.parameters.NodeParameters;
 import org.knime.node.parameters.NodeParametersInput;
 import org.knime.node.parameters.Widget;
@@ -456,7 +456,7 @@ class XPathNodeParameters implements NodeParameters {
 
             @Override
             public XPathOutput computeState(final NodeParametersInput parametersInput)
-                throws StateComputationFailureException {
+                throws StateComputationAbortException {
                 final var returnType = m_returnTypeSupplier.get();
                 return Arrays.stream(XPathOutput.values())
                     .filter(o -> XPathSettings.xPathOutputToDataType(o).equals(returnType)).findFirst().orElse(null);
@@ -790,7 +790,7 @@ class XPathNodeParameters implements NodeParameters {
 
             @Override
             public PatternValidation computeState(final NodeParametersInput parametersInput)
-                throws StateComputationFailureException {
+                throws StateComputationAbortException {
                 final var useRootNS = m_useRootNS.get().booleanValue();
                 if (!useRootNS) {
                     return null;
