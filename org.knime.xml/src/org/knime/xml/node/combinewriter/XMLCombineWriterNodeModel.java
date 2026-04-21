@@ -103,32 +103,36 @@ public class XMLCombineWriterNodeModel extends NodeModel {
     @Override
     protected DataTableSpec[] configure(final DataTableSpec[] inSpecs)
             throws InvalidSettingsException {
-        // validate settings for the directory
+
+     // validate settings for the directory
         if (m_settings.getOutputFile() == null) {
             throw new InvalidSettingsException("No output file selected");
         }
 
-        File file = new File(m_settings.getOutputFile());
+        var file = new File(m_settings.getOutputFile());
         if (file.isDirectory()) {
             throw new InvalidSettingsException("'" + file.getAbsolutePath()
                     + "' is a directory");
         }
-        // validate settings for the XML column
+
+     // validate settings for the XML column
         if (null == m_settings.getInputColumn()) {
-            List<String> compatibleCols = new ArrayList<String>();
+            List<String> compatibleCols = new ArrayList<>();
             for (DataColumnSpec c : inSpecs[0]) {
                 if (c.getType().isCompatible(XMLValue.class)) {
                     compatibleCols.add(c.getName());
                 }
             }
-            if (compatibleCols.size() == 1) {
+            // Big changes here, because the autoguesser was redundant in old UI
+            var len = compatibleCols.size()-1;
+            if (len == 0) {
                 // auto-configure
-                m_settings.setInputColumn(compatibleCols.get(0));
-            } else if (compatibleCols.size() > 1) {
+                m_settings.setInputColumn(compatibleCols.get(len));
+            } else if (len > 0) {
                 // auto-guessing
-                m_settings.setInputColumn(compatibleCols.get(0));
+                m_settings.setInputColumn(compatibleCols.get(len));
                 setWarningMessage("Auto guessing: using column \""
-                        + compatibleCols.get(0) + "\".");
+                        + compatibleCols.get(len) + "\".");
             } else {
                 // TODO point to node for converting Data Table to XML
                 throw new InvalidSettingsException("No XML "
@@ -136,7 +140,7 @@ public class XMLCombineWriterNodeModel extends NodeModel {
             }
         }
 
-        if (m_settings.getRootElement().isEmpty()) {
+        if (m_settings.getRootElement() == null || m_settings.getRootElement().isEmpty()) {
             throw new InvalidSettingsException("The root element is "
                     + "empty. Please define a root element.");
         }

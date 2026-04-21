@@ -56,14 +56,15 @@ import org.knime.core.node.NodeSettingsWO;
  * The settings of the XML combine writer node.
  *
  * @author Heiko Hofer
+ * @author Jannik Semperowitsch, KNIME GmbH, Konstanz, Germany
  */
 public class XMLCombineWriterNodeSettings {
-    private static final String INPUT_COLUMN = "inputColumn";
-    private static final String OUTPUT_FILE = "file";
-    private static final String OVERWRITE_EXISTING = "overwriteExistingFiles";
-    private static final String ROOT_ELEMENT = "rootElement";
-    private static final String ATTRIBUTES = "attributes";
-    private static final String ATTRIBUTE_VALUES = "attributeValues";
+    static final String INPUT_COLUMN = "inputColumn";
+    static final String OUTPUT_FILE = "file";
+    static final String OVERWRITE_EXISTING = "overwriteExistingFiles";
+    static final String ROOT_ELEMENT = "rootElement";
+    static final String ATTRIBUTES = "attributes";
+    static final String ATTRIBUTE_VALUES = "attributeValues";
 
     private String m_inputColumn = null;
     private String m_outputFile = null;

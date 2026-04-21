@@ -44,59 +44,115 @@
  *
  * History
  *   17.12.2010 (hofer): created
-. */
+ */
 package org.knime.xml.node.combinewriter;
 
+import static org.knime.node.impl.description.PortDescription.fixedPort;
+
+import java.util.List;
+import java.util.Map;
+
+import org.knime.core.node.NodeDescription;
 import org.knime.core.node.NodeDialogPane;
 import org.knime.core.node.NodeFactory;
 import org.knime.core.node.NodeView;
+import org.knime.core.webui.node.dialog.NodeDialog;
+import org.knime.core.webui.node.dialog.NodeDialogFactory;
+import org.knime.core.webui.node.dialog.NodeDialogManager;
+import org.knime.core.webui.node.dialog.SettingsType;
+import org.knime.core.webui.node.dialog.defaultdialog.DefaultKaiNodeInterface;
+import org.knime.core.webui.node.dialog.defaultdialog.DefaultNodeDialog;
+import org.knime.core.webui.node.dialog.kai.KaiNodeInterface;
+import org.knime.node.impl.description.DefaultNodeDescriptionUtil;
+import org.knime.node.impl.description.PortDescription;
 
 /**
  * This is the factory for the XML combine Writer node.
  *
  * @author Heiko Hofer
+ * @author Jannik Semperowitsch, KNIME GmbH, Konstanz, Germany
+ * @author AI Migration Pipeline v1.2
  */
+@SuppressWarnings("restriction")
 public class XMLCombineWriterNodeFactory
-    extends NodeFactory<XMLCombineWriterNodeModel> {
-    /**
-     * {@inheritDoc}
-     */
+    extends NodeFactory<XMLCombineWriterNodeModel> implements NodeDialogFactory {
+
     @Override
     public XMLCombineWriterNodeModel createNodeModel() {
         return new XMLCombineWriterNodeModel();
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     protected int getNrNodeViews() {
         return 0;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
-    public NodeView<XMLCombineWriterNodeModel> createNodeView(
-            final int viewIndex,
+    public NodeView<XMLCombineWriterNodeModel> createNodeView(final int viewIndex,
             final XMLCombineWriterNodeModel nodeModel) {
         return null;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     protected boolean hasDialog() {
         return true;
     }
 
+    private static final String NODE_NAME = "XML Row Combine and Write";
+    private static final String NODE_ICON = "./xmlcombinewrite.png";
+    private static final String SHORT_DESCRIPTION = """
+            Combines XML cells from a selected column into a single document and writes it to a file.
+            """;
+    private static final String FULL_DESCRIPTION = """
+            The node takes the XML documents of the selected column, combines them into a single document
+            under a configurable root element, and writes it to the selected output file.
+            """;
+    private static final List<PortDescription> INPUT_PORTS = List.of(
+            fixedPort("Data table", """
+                Input table containing at least one XML column.
+                """)
+    );
+    private static final List<PortDescription> OUTPUT_PORTS = List.of();
+
     /**
-     * {@inheritDoc}
+     * @since 5.12
      */
     @Override
-    protected NodeDialogPane createNodeDialogPane() {
-        return new XMLCombineWriterNodeDialog();
+    public NodeDialogPane createNodeDialogPane() {
+        return NodeDialogManager.createLegacyFlowVariableNodeDialog(createNodeDialog());
+    }
+
+    /**
+     * @since 5.12
+     */
+    @Override
+    public NodeDialog createNodeDialog() {
+        return new DefaultNodeDialog(SettingsType.MODEL, XMLCombineWriterNodeParameters.class);
+    }
+
+    @Override
+    public NodeDescription createNodeDescription() {
+        return DefaultNodeDescriptionUtil.createNodeDescription(
+            NODE_NAME,
+            NODE_ICON,
+            INPUT_PORTS,
+            OUTPUT_PORTS,
+            SHORT_DESCRIPTION,
+            FULL_DESCRIPTION,
+            List.of(),
+            XMLCombineWriterNodeParameters.class,
+            null,
+            NodeType.Sink,
+            List.of(),
+            null
+        );
+    }
+
+    /**
+     * @since 5.12
+     */
+    @Override
+    public KaiNodeInterface createKaiNodeInterface() {
+        return new DefaultKaiNodeInterface(Map.of(SettingsType.MODEL, XMLCombineWriterNodeParameters.class));
     }
 }

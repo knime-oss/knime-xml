@@ -1,0 +1,162 @@
+{
+  "data" : {
+    "model" : {
+      "overwriteExistingFiles" : false,
+      "customAttributes" : [ ]
+    }
+  },
+  "schema" : {
+    "type" : "object",
+    "properties" : {
+      "model" : {
+        "type" : "object",
+        "properties" : {
+          "customAttributes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "object",
+              "properties" : {
+                "name" : {
+                  "type" : "string",
+                  "title" : "Name",
+                  "description" : "The attribute name (e.g. <tt>xmlns:ns</tt> to declare a namespace).",
+                  "default" : ""
+                },
+                "value" : {
+                  "type" : "string",
+                  "title" : "Value",
+                  "description" : "The attribute value.",
+                  "default" : ""
+                }
+              }
+            },
+            "title" : "Attributes of the root element",
+            "description" : "Define the attributes to be added to the root element. Use <tt>xmlns</tt> or <tt>xmlns:prefix</tt> as the name to declare XML namespaces.",
+            "default" : [ ]
+          },
+          "inputColumn" : {
+            "type" : "string",
+            "title" : "XML column",
+            "description" : "Select the column containing the XML cells to be combined and written to the output file."
+          },
+          "outputFile" : {
+            "type" : "string",
+            "title" : "Output file",
+            "description" : "Enter the path to the output file where the combined XML document will be written."
+          },
+          "overwriteExistingFiles" : {
+            "type" : "boolean",
+            "title" : "Overwrite existing files",
+            "description" : "If checked, an existing output file will be overwritten. If unchecked, the node will fail if the output file already exists.",
+            "default" : false
+          },
+          "rootElement" : {
+            "type" : "string",
+            "title" : "Root element",
+            "description" : "Enter the qualified name of the root element that will wrap all XML cells in the output file. You may use a namespace prefix if the corresponding namespace is declared in the root element attributes below (e.g. <tt>ns:root</tt>)."
+          }
+        }
+      }
+    }
+  },
+  "ui_schema" : {
+    "elements" : [ {
+      "type" : "Control",
+      "scope" : "#/properties/model/properties/inputColumn",
+      "options" : {
+        "format" : "dropDown"
+      },
+      "providedOptions" : [ "possibleValues" ]
+    }, {
+      "type" : "Control",
+      "scope" : "#/properties/model/properties/outputFile",
+      "options" : {
+        "fileExtension" : "xml",
+        "fileSystem" : "LOCAL",
+        "isLocal" : true,
+        "isWriter" : true,
+        "format" : "stringFileChooser"
+      }
+    }, {
+      "type" : "Control",
+      "scope" : "#/properties/model/properties/overwriteExistingFiles",
+      "options" : {
+        "format" : "checkbox"
+      }
+    }, {
+      "type" : "Control",
+      "scope" : "#/properties/model/properties/rootElement",
+      "options" : {
+        "validation" : {
+          "pattern" : {
+            "errorMessage" : "The field cannot be blank (it must contain at least one non-whitespace character).",
+            "parameters" : {
+              "pattern" : ".*\\S.*"
+            }
+          }
+        }
+      }
+    }, {
+      "label" : "Custom Attributes",
+      "type" : "Section",
+      "elements" : [ {
+        "type" : "Control",
+        "scope" : "#/properties/model/properties/customAttributes",
+        "options" : {
+          "detail" : [ {
+            "type" : "HorizontalLayout",
+            "elements" : [ {
+              "type" : "Control",
+              "scope" : "#/properties/name"
+            }, {
+              "type" : "Control",
+              "scope" : "#/properties/value"
+            } ]
+          } ],
+          "addButtonText" : "Add attribute",
+          "elementLayout" : "HORIZONTAL_SINGLE_LINE"
+        }
+      } ]
+    } ]
+  },
+  "persist" : {
+    "type" : "object",
+    "properties" : {
+      "model" : {
+        "type" : "object",
+        "properties" : {
+          "inputColumn" : {
+            "configKey" : "inputColumn"
+          },
+          "outputFile" : {
+            "configKey" : "file"
+          },
+          "overwriteExistingFiles" : {
+            "configKey" : "overwriteExistingFiles"
+          },
+          "rootElement" : {
+            "configKey" : "rootElement"
+          },
+          "customAttributes" : {
+            "configPaths" : [ [ "attributes" ], [ "attributeValues" ] ]
+          }
+        }
+      }
+    }
+  },
+  "initialUpdates" : [ {
+    "scope" : "#/properties/model/properties/inputColumn",
+    "providedOptionName" : "possibleValues",
+    "values" : [ {
+      "indices" : [ ],
+      "value" : [ {
+        "id" : "xml",
+        "text" : "xml",
+        "type" : {
+          "id" : "org.knime.core.data.xml.XMLValue",
+          "text" : "XML"
+        }
+      } ]
+    } ]
+  } ]
+}
