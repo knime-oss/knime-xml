@@ -55,7 +55,6 @@ import org.knime.node.parameters.widget.text.TextInputWidget;
  * @author Jannik Semperowitsch, KNIME GmbH, Konstanz, Germany
  * @author AI Migration Pipeline v1.2
  */
-@SuppressWarnings("restriction")
 class NameValuePairSettings implements NodeParameters {
 
     NameValuePairSettings() {
@@ -66,11 +65,17 @@ class NameValuePairSettings implements NodeParameters {
         m_value = value;
     }
 
-    @Widget(title = "Name", description = "The attribute name (e.g. <tt>xmlns:ns</tt> to declare a namespace).")
+    @Widget(title = "Name",
+        description = "The name of the attribute to add to the root element. "
+            + "To declare an XML namespace, use <tt>xmlns</tt> as the name for the default namespace "
+            + "or <tt>xmlns:prefix</tt> to declare a namespace with a prefix (e.g. <tt>xmlns:ns</tt>).")
     @TextInputWidget
     String m_name = "";
 
-    @Widget(title = "Value", description = "The attribute value.")
+    @Widget(title = "Value",
+        description = "The value of the attribute. "
+            + "When declaring an XML namespace (using <tt>xmlns</tt> or <tt>xmlns:prefix</tt> as the name), "
+            + "enter the namespace URI here (e.g. <tt>http://www.example.com/ns</tt>).")
     @TextInputWidget
     String m_value = "";
 
