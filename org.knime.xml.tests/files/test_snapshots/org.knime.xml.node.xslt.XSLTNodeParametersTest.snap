@@ -1,0 +1,157 @@
+{
+  "data" : {
+    "model" : {
+      "useFirstStylesheetOnly" : true,
+      "removeInputColumn" : false,
+      "outputIsXML" : false
+    }
+  },
+  "schema" : {
+    "type" : "object",
+    "properties" : {
+      "model" : {
+        "type" : "object",
+        "properties" : {
+          "inputColumn" : {
+            "type" : "string",
+            "title" : "XML column",
+            "description" : "The column containing the XML cells to which the XSLT stylesheets will be applied."
+          },
+          "newColumn" : {
+            "type" : "string",
+            "title" : "New column name",
+            "description" : "The name of the new output column that will contain the transformation results."
+          },
+          "outputIsXML" : {
+            "type" : "boolean",
+            "title" : "Output is XML",
+            "description" : "If checked, the output cells will be XML cells. Otherwise, the output cells will be string cells.",
+            "default" : false
+          },
+          "removeInputColumn" : {
+            "type" : "boolean",
+            "title" : "Remove source column",
+            "description" : "If checked, the XML input column does not appear in the output table.",
+            "default" : false
+          },
+          "useFirstStylesheetOnly" : {
+            "type" : "boolean",
+            "title" : "Use first stylesheet only",
+            "description" : "If checked, only the first stylesheet of the XSLT stylesheet column is applied. The output column will contain simple cells instead of collection cells.",
+            "default" : true
+          },
+          "xsltColumn" : {
+            "type" : "string",
+            "title" : "Stylesheet column",
+            "description" : "The column containing the XSLT stylesheets. Each stylesheet will be applied to every XML cell in the XML column, resulting in a collection cell per row (one result per stylesheet)."
+          }
+        }
+      }
+    }
+  },
+  "ui_schema" : {
+    "elements" : [ {
+      "type" : "Control",
+      "scope" : "#/properties/model/properties/inputColumn",
+      "options" : {
+        "format" : "dropDown"
+      },
+      "providedOptions" : [ "possibleValues" ]
+    }, {
+      "type" : "Control",
+      "scope" : "#/properties/model/properties/xsltColumn",
+      "options" : {
+        "format" : "dropDown"
+      },
+      "providedOptions" : [ "possibleValues" ]
+    }, {
+      "type" : "Control",
+      "scope" : "#/properties/model/properties/useFirstStylesheetOnly",
+      "options" : {
+        "format" : "checkbox"
+      }
+    }, {
+      "type" : "Control",
+      "scope" : "#/properties/model/properties/removeInputColumn",
+      "options" : {
+        "format" : "checkbox"
+      }
+    }, {
+      "type" : "Control",
+      "scope" : "#/properties/model/properties/newColumn",
+      "options" : {
+        "validation" : {
+          "pattern" : {
+            "errorMessage" : "The field cannot be blank (it must contain at least one non-whitespace character).",
+            "parameters" : {
+              "pattern" : ".*\\S.*"
+            }
+          }
+        }
+      }
+    }, {
+      "type" : "Control",
+      "scope" : "#/properties/model/properties/outputIsXML",
+      "options" : {
+        "format" : "checkbox"
+      }
+    } ]
+  },
+  "persist" : {
+    "type" : "object",
+    "properties" : {
+      "model" : {
+        "type" : "object",
+        "properties" : {
+          "inputColumn" : {
+            "configKey" : "inputColumn"
+          },
+          "xsltColumn" : {
+            "configKey" : "xsltColumn"
+          },
+          "useFirstStylesheetOnly" : {
+            "configKey" : "useFirstStylesheetOnly"
+          },
+          "removeInputColumn" : {
+            "configKey" : "removeInputColumn"
+          },
+          "newColumn" : {
+            "configKey" : "newColumn"
+          },
+          "outputIsXML" : {
+            "configKey" : "outputIsXML"
+          }
+        }
+      }
+    }
+  },
+  "initialUpdates" : [ {
+    "scope" : "#/properties/model/properties/inputColumn",
+    "providedOptionName" : "possibleValues",
+    "values" : [ {
+      "indices" : [ ],
+      "value" : [ {
+        "id" : "XML",
+        "text" : "XML",
+        "type" : {
+          "id" : "org.knime.core.data.xml.XMLValue",
+          "text" : "XML"
+        }
+      } ]
+    } ]
+  }, {
+    "scope" : "#/properties/model/properties/xsltColumn",
+    "providedOptionName" : "possibleValues",
+    "values" : [ {
+      "indices" : [ ],
+      "value" : [ {
+        "id" : "xslt",
+        "text" : "xslt",
+        "type" : {
+          "id" : "org.knime.core.data.xml.XMLValue",
+          "text" : "XML"
+        }
+      } ]
+    } ]
+  } ]
+}

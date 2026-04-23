@@ -170,7 +170,7 @@ public class XSLTNodeDialog extends NodeDialogPane {
         s.setNewColumn(m_newColumn.getText().trim());
         s.setRemoveInputColumn(m_removeInputColumn.isSelected());
         s.setXsltColumn(m_xsltColumn.getSelectedColumn());
-        s.setUseFirstStylesheeOnly(m_useFirstStylesheeOnly.isSelected());
+        s.setUseFirstStylesheetOnly(m_useFirstStylesheeOnly.isSelected());
         s.setOutputIsXML(m_outputIsXML.isSelected());
 
         s.saveSettings(settings);
@@ -189,7 +189,7 @@ public class XSLTNodeDialog extends NodeDialogPane {
         m_newColumn.setText(s.getNewColumn());
         m_removeInputColumn.setSelected(s.getRemoveInputColumn());
         m_xsltColumn.update(specs[1], s.getXsltColumn());
-        m_useFirstStylesheeOnly.setSelected(s.getUseFirstStylesheeOnly());
+        m_useFirstStylesheeOnly.setSelected(s.getUseFirstStylesheetOnly());
         m_outputIsXML.setSelected(s.getOutputIsXML());
     }
 

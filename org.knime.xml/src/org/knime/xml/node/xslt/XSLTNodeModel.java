@@ -216,7 +216,7 @@ public class XSLTNodeModel extends NodeModel {
         ColumnRearranger colRearranger = new ColumnRearranger(spec);
         DataType baseType = m_settings.getOutputIsXML() ? XMLCell.TYPE
                 : StringCell.TYPE;
-        DataType newCellType = m_settings.getUseFirstStylesheeOnly()
+        DataType newCellType = m_settings.getUseFirstStylesheetOnly()
             ? baseType : DataType.getType(ListCell.class, baseType);
 
         DataColumnSpecCreator appendSpec = new DataColumnSpecCreator(newName,
@@ -232,7 +232,7 @@ public class XSLTNodeModel extends NodeModel {
                 XMLValue<Document> xmlValue = (XMLValue<Document>) xmlCell;
                 DataCell newCell = null;
                 try (LockedSupplier<Document> xmlSupplier = xmlValue.getDocumentSupplier()) {
-                    if (m_settings.getUseFirstStylesheeOnly()) {
+                    if (m_settings.getUseFirstStylesheetOnly()) {
                         DataCell xsltCell = xsltData.iterator().next()
                             .getCell(xsltIndex);
                         if (xsltCell.isMissing()) {

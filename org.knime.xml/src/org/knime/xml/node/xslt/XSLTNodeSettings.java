@@ -57,19 +57,19 @@ import org.knime.core.node.NodeSettingsWO;
  * @author Heiko Hofer
  */
 public class XSLTNodeSettings {
-    private static final String NEW_COLUMN = "newColumn";
-    private static final String INPUT_COLUMN = "inputColumn";
-    private static final String REMOVE_INPUT_COLUMN = "removeInputColumn";
-    private static final String XSLT_COLUMN = "xsltColumn";
-    private static final String USE_FIRST_STYLESHEET_ONLY =
+    static final String NEW_COLUMN = "newColumn";
+    static final String INPUT_COLUMN = "inputColumn";
+    static final String REMOVE_INPUT_COLUMN = "removeInputColumn";
+    static final String XSLT_COLUMN = "xsltColumn";
+    static final String USE_FIRST_STYLESHEET_ONLY =
         "useFirstStylesheetOnly";
-    private static final String OUTPUT_IS_XML = "outputIsXML";
+    static final String OUTPUT_IS_XML = "outputIsXML";
 
     private String m_inputColumn = null;
     private String m_newColumn = null;
     private boolean m_removeInputColumn = false;
     private String m_xsltColumn = null;
-    private boolean m_useFirstStylesheeOnly = true;
+    private boolean m_useFirstStylesheetOnly = true;
     private boolean m_outputIsXML = false;
 
     /**
@@ -129,17 +129,17 @@ public class XSLTNodeSettings {
     }
 
     /**
-     * @return the useFirstStylesheeOnly
+     * @return the useFirstStylesheetOnly
      */
-    boolean getUseFirstStylesheeOnly() {
-        return m_useFirstStylesheeOnly;
+    boolean getUseFirstStylesheetOnly() {
+        return m_useFirstStylesheetOnly;
     }
 
     /**
-     * @param useFirstStylesheeOnly the useFirstStylesheeOnly to set
+     * @param useFirstStylesheetOnly the useFirstStylesheetOnly to set
      */
-    void setUseFirstStylesheeOnly(final boolean useFirstStylesheeOnly) {
-        m_useFirstStylesheeOnly = useFirstStylesheeOnly;
+    void setUseFirstStylesheetOnly(final boolean useFirstStylesheetOnly) {
+        m_useFirstStylesheetOnly = useFirstStylesheetOnly;
     }
 
     /**
@@ -166,7 +166,7 @@ public class XSLTNodeSettings {
         m_newColumn = settings.getString(NEW_COLUMN, null);
         m_removeInputColumn = settings.getBoolean(REMOVE_INPUT_COLUMN, false);
         m_xsltColumn = settings.getString(XSLT_COLUMN, null);
-        m_useFirstStylesheeOnly = settings.getBoolean(
+        m_useFirstStylesheetOnly = settings.getBoolean(
                 USE_FIRST_STYLESHEET_ONLY, true);
         m_outputIsXML = settings.getBoolean(OUTPUT_IS_XML, false);
     }
@@ -181,7 +181,7 @@ public class XSLTNodeSettings {
         m_newColumn = settings.getString(NEW_COLUMN);
         m_removeInputColumn = settings.getBoolean(REMOVE_INPUT_COLUMN);
         m_xsltColumn = settings.getString(XSLT_COLUMN);
-        m_useFirstStylesheeOnly = settings.getBoolean(
+        m_useFirstStylesheetOnly = settings.getBoolean(
                 USE_FIRST_STYLESHEET_ONLY);
         m_outputIsXML = settings.getBoolean(OUTPUT_IS_XML);
     }
@@ -194,7 +194,7 @@ public class XSLTNodeSettings {
         settings.addString(NEW_COLUMN, m_newColumn);
         settings.addBoolean(REMOVE_INPUT_COLUMN, m_removeInputColumn);
         settings.addString(XSLT_COLUMN, m_xsltColumn);
-        settings.addBoolean(USE_FIRST_STYLESHEET_ONLY, m_useFirstStylesheeOnly);
+        settings.addBoolean(USE_FIRST_STYLESHEET_ONLY, m_useFirstStylesheetOnly);
         settings.addBoolean(OUTPUT_IS_XML, m_outputIsXML);
     }
 

@@ -47,16 +47,34 @@
 . */
 package org.knime.xml.node.xslt;
 
+import static org.knime.node.impl.description.PortDescription.fixedPort;
+
+import java.util.List;
+import java.util.Map;
+
+import org.knime.core.node.NodeDescription;
 import org.knime.core.node.NodeDialogPane;
 import org.knime.core.node.NodeFactory;
 import org.knime.core.node.NodeView;
+import org.knime.core.webui.node.dialog.NodeDialog;
+import org.knime.core.webui.node.dialog.NodeDialogFactory;
+import org.knime.core.webui.node.dialog.NodeDialogManager;
+import org.knime.core.webui.node.dialog.SettingsType;
+import org.knime.core.webui.node.dialog.defaultdialog.DefaultKaiNodeInterface;
+import org.knime.core.webui.node.dialog.defaultdialog.DefaultNodeDialog;
+import org.knime.core.webui.node.dialog.kai.KaiNodeInterface;
+import org.knime.node.impl.description.DefaultNodeDescriptionUtil;
+import org.knime.node.impl.description.PortDescription;
 
 /**
- * This is the factory for the XML combine Writer node.
+ * This is the factory for the XSLT node.
  *
  * @author Heiko Hofer
+ * @author Jannik Semperowitsch, KNIME GmbH, Konstanz, Germany
+ * @author AI Migration Pipeline v1.2
  */
-public class XSLTNodeFactory extends NodeFactory<XSLTNodeModel> {
+@SuppressWarnings("restriction")
+public class XSLTNodeFactory extends NodeFactory<XSLTNodeModel> implements NodeDialogFactory {
     /**
      * {@inheritDoc}
      */
@@ -93,8 +111,70 @@ public class XSLTNodeFactory extends NodeFactory<XSLTNodeModel> {
     /**
      * {@inheritDoc}
      */
+    private static final String NODE_NAME = "XSLT";
+    private static final String NODE_ICON = "./xslt.png";
+    private static final String SHORT_DESCRIPTION = """
+            Applies XSLT stylesheets on the cells of an XML column.
+            """;
+    private static final String FULL_DESCRIPTION = """
+            Applies XSLT stylesheets on the cells of an XML column. The node applies to every cell in the XML
+                column every stylesheet in the XSLT column. The result will be a column with collection cells one
+                cell for every stylesheet or simple cells when <b>use first stylesheet, only</b> is checked.
+            """;
+    private static final List<PortDescription> INPUT_PORTS = List.of(
+            fixedPort("Input table", """
+                Input table containing at least one XML column.
+                """),
+            fixedPort("Stylesheet table", """
+                Input table containing at least one XML column with XSLT stylesheets.
+                """)
+    );
+    private static final List<PortDescription> OUTPUT_PORTS = List.of(
+            fixedPort("Output table", """
+                The output table containing the XSLT collection result column.
+                """)
+    );
+
+    /**
+     * @since 5.12
+     */
     @Override
-    protected NodeDialogPane createNodeDialogPane() {
-        return new XSLTNodeDialog();
+    public NodeDialogPane createNodeDialogPane() {
+        return NodeDialogManager.createLegacyFlowVariableNodeDialog(createNodeDialog());
     }
+
+    /**
+     * @since 5.12
+     */
+    @Override
+    public NodeDialog createNodeDialog() {
+        return new DefaultNodeDialog(SettingsType.MODEL, XSLTNodeParameters.class);
+    }
+
+    @Override
+    public NodeDescription createNodeDescription() {
+        return DefaultNodeDescriptionUtil.createNodeDescription( //
+            NODE_NAME, //
+            NODE_ICON, //
+            INPUT_PORTS, //
+            OUTPUT_PORTS, //
+            SHORT_DESCRIPTION, //
+            FULL_DESCRIPTION, //
+            List.of(), //
+            XSLTNodeParameters.class, //
+            null, //
+            NodeType.Manipulator, //
+            List.of(), //
+            null //
+        );
+    }
+
+    /**
+     * @since 5.12
+     */
+    @Override
+    public KaiNodeInterface createKaiNodeInterface() {
+        return new DefaultKaiNodeInterface(Map.of(SettingsType.MODEL, XSLTNodeParameters.class));
+    }
+
 }
