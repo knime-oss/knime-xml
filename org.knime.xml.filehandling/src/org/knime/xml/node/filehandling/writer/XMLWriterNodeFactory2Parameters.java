@@ -100,7 +100,6 @@ import org.knime.node.parameters.widget.text.TextInputWidgetValidation;
  * @author Magnus Gohm, KNIME GmbH, Konstanz, Germany
  * @author AI Migration Pipeline v1.2
  */
-@SuppressWarnings("restriction")
 @LoadDefaultsForAbsentFields
 final class XMLWriterNodeFactory2Parameters implements NodeParameters {
 

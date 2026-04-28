@@ -85,7 +85,6 @@ import org.knime.node.parameters.widget.text.TextInputWidgetValidation.PatternVa
  * @author AI Migration Pipeline v1.2
  */
 @LoadDefaultsForAbsentFields
-@SuppressWarnings("restriction")
 class XMLRowCombinerNodeParameters implements NodeParameters {
 
     @Section(title = "Custom Attributes")

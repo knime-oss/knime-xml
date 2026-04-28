@@ -97,7 +97,6 @@ import org.knime.node.parameters.widget.text.TextInputWidgetValidation.PatternVa
  * @author AI Migration Pipeline v1.1
  */
 @LoadDefaultsForAbsentFields
-@SuppressWarnings("restriction")
 class ColumnToXMLNodeParameters implements NodeParameters {
 
     @Section(title = "Element Name")

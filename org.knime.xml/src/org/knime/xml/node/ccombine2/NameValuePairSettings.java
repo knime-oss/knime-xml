@@ -57,7 +57,6 @@ import org.knime.node.parameters.widget.text.TextInputWidgetValidation.PatternVa
  * @author Magnus Gohm, KNIME GmbH, Konstanz, Germany
  * @author AI Migration Pipeline v1.1
  */
-@SuppressWarnings("restriction")
 class NameValuePairSettings implements NodeParameters {
 
     NameValuePairSettings() {

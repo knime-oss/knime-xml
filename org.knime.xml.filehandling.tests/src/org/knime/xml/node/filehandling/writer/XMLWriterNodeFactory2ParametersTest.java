@@ -64,7 +64,6 @@ import org.knime.testing.node.dialog.SnapshotTestConfiguration;
 /**
  * Snapshot test for {@link XMLWriterNodeFactory2Parameters}.
  */
-@SuppressWarnings("restriction")
 final class XMLWriterNodeFactory2ParametersTest extends DefaultNodeSettingsSnapshotTest {
 
     XMLWriterNodeFactory2ParametersTest() {

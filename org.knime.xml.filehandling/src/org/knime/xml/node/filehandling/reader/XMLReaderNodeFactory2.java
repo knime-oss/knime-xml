@@ -52,7 +52,6 @@ import static org.knime.node.impl.description.PortDescription.dynamicPort;
 import static org.knime.node.impl.description.PortDescription.fixedPort;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 import org.knime.base.node.io.filehandling.webui.reader2.MultiFileSelectionParameters;
@@ -67,10 +66,7 @@ import org.knime.core.webui.node.dialog.NodeDialog;
 import org.knime.core.webui.node.dialog.NodeDialogFactory;
 import org.knime.core.webui.node.dialog.NodeDialogManager;
 import org.knime.core.webui.node.dialog.SettingsType;
-import org.knime.core.webui.node.dialog.defaultdialog.DefaultKaiNodeInterface;
 import org.knime.core.webui.node.dialog.defaultdialog.DefaultNodeDialog;
-import org.knime.core.webui.node.dialog.kai.KaiNodeInterface;
-import org.knime.core.webui.node.dialog.kai.KaiNodeInterfaceFactory;
 import org.knime.filehandling.core.connections.FSPath;
 import org.knime.filehandling.core.defaultnodesettings.EnumConfig;
 import org.knime.filehandling.core.defaultnodesettings.filechooser.reader.SettingsModelReaderFileChooser;
@@ -95,8 +91,7 @@ import org.knime.node.impl.description.PortDescription;
  * @author Paul Baernreuther, KNIME GmbH, Germany
  * @author AI Migration Pipeline v1.2
  */
-@SuppressWarnings("restriction")
-public class XMLReaderNodeFactory2 extends AbstractTableReaderNodeFactory<XMLReaderConfig, DataType, DataValue> implements NodeDialogFactory, KaiNodeInterfaceFactory {
+public class XMLReaderNodeFactory2 extends AbstractTableReaderNodeFactory<XMLReaderConfig, DataType, DataValue> implements NodeDialogFactory {
 
     private static final String[] FILE_SUFFIXES = new String[] { ".xml" };
 
@@ -222,10 +217,5 @@ public class XMLReaderNodeFactory2 extends AbstractTableReaderNodeFactory<XMLRea
             List.of(), //
             null //
         );
-    }
-
-    @Override
-    public KaiNodeInterface createKaiNodeInterface() {
-        return new DefaultKaiNodeInterface(Map.of(SettingsType.MODEL, XMLReaderNodeParameters.class));
     }
 }

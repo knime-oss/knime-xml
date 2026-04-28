@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<component id="org.knime.xml" version="2">
+    <resource path="src/org/knime/xml/node/columntoxml/ColumnToXMLNodeFactory.java" type="org.knime.xml.node.columntoxml.ColumnToXMLNodeFactory">
+        <filter id="338792546">
+            <message_arguments>
+                <message_argument value="org.knime.xml.node.columntoxml.ColumnToXMLNodeFactory"/>
+                <message_argument value="createKaiNodeInterface()"/>
+            </message_arguments>
+        </filter>
+    </resource>
+    <resource path="src/org/knime/xml/node/rcombine/XMLRowCombinerNodeFactory.java" type="org.knime.xml.node.rcombine.XMLRowCombinerNodeFactory">
+        <filter id="338792546">
+            <message_arguments>
+                <message_argument value="org.knime.xml.node.rcombine.XMLRowCombinerNodeFactory"/>
+                <message_argument value="createKaiNodeInterface()"/>
+            </message_arguments>
+        </filter>
+    </resource>
+</component>

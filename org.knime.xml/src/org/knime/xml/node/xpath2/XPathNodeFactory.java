@@ -73,7 +73,6 @@ import org.xml.sax.SAXException;
  * @author Paul Baernreuther, KNIME GmbH, Germany
  * @author AI Migration Pipeline v1.2
  */
-@SuppressWarnings("restriction")
 public class XPathNodeFactory extends NodeFactory<XPathNodeModel>
     implements NodeDialogFactory {
 
@@ -197,10 +196,4 @@ public class XPathNodeFactory extends NodeFactory<XPathNodeModel>
         }
         return super.createNodeDescription();
     }
-
-    // TODO: Implement KaiNodeInterfaceFactory
-    //  @Override
-    // public KaiNodeInterface createKaiNodeInterface() {
-    //    return new DefaultKaiNodeInterface(Map.of(SettingsType.MODEL, XPathNodeParameters.class));
-    // }
 }

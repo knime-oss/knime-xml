@@ -96,7 +96,6 @@ import org.knime.node.parameters.widget.choices.util.CompatibleColumnsProvider;
  * @author AI Migration Pipeline v1.1
  */
 @LoadDefaultsForAbsentFields
-@SuppressWarnings("restriction")
 class XMLColumnCombinerNodeParameters implements NodeParameters {
 
     @Section(title = "Element Name")
